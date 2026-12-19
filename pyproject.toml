@@ -1,16 +1,18 @@
-[tool.poetry]
+[project]
 name = "graph_traversal"
 version = "0.1.1"
 description = "Showcasing some ways to traverse a decision tree"
-authors = ["Bart Enkelaar <benkelaar@bol.com>"]
-packages = [{include = "graph_traversal"}]
+authors = [{ name = "Bart Enkelaar", email = "benkelaar@bol.com" }]
+requires-python = ">=3.12,<4"
+dependencies = []
 
-[tool.poetry.dependencies]
-python = "^3.12"
-
-[tool.poetry.group.test.dependencies]
-pytest = "8.0.2"
+[dependency-groups]
+dev = ["pytest>=9.2.0,<10"]
 
 [build-system]
-requires = ["poetry-core>=1.8.2"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = ["graph_traversal", "adaptation_pathway"]
