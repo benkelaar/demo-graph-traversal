@@ -1,19 +1,16 @@
 # demo-graph-traversal
 Showcasing some ways to traverse an adaptation pathway.
 
-## Building the code
-Project dependencies and virtual environment managed with [poetry](https://python-poetry.org/).
+## Running the tests
 
-After having [installed poetry](https://python-poetry.org/docs/main/#installing-with-the-official-installer) you can run
-
-```bash
-poetry install
-```
-
-to install the required dependencies and
+[Install uv](https://docs.astral.sh/uv/getting-started/installation/), then run:
 
 ```bash
-poetry run pytest -vv
+uv sync --locked
+uv run --locked pytest -vv
 ```
 
-to run the unit tests
+The project defaults to Python 3.12. uv can install it if needed and uses
+the committed `uv.lock` for repeatable installs.
+
+To build the source distribution and wheel, run `uv build`.
